@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💻 노트북 대여/반납 시스템 학생용 설명서</title>
+    <style>
+        :root {
+            --primary: #1e73be;     /* 반납 선명한 파란색 */
+            --success: #10b981;     /* 대여 선명한 초록색 */
+            --danger: #ef4444;      /* 경고 레드 */
+            --dark: #1f2937;        /* 진한 회색 */
+            --light-bg: #f3f4f6;    /* 배경 회색 */
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+        }
+
+        body {
+            background-color: #e5e7eb;
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--dark);
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            padding: 45px;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid var(--dark);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            margin: 0 0 12px 0;
+            font-size: 32px;
+            font-weight: 800;
+            color: #111827;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 16px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .section-title-rent {
+            color: var(--success) !important;
+            border-bottom-color: var(--success) !important;
+        }
+
+        .section-title-return {
+            color: var(--primary) !important;
+            border-bottom-color: var(--primary) !important;
+        }
+
+        /* 가로 배치형 카드 레이아웃 */
+        .step-card {
+            display: flex;
+            flex-direction: row;
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-2px);
+            border-color: #9ca3af;
+        }
+
+        /* 텍스트 설명 구역 */
+        .step-info {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #fafafa;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        /* 이미지 구역 */
+        .step-img-box {
+            flex: 1.2;
+            background: #ffffff;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .step-card {
+                flex-direction: column;
+            }
+            .step-info {
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+            }
+        }
+
+        .step-badge {
+            display: inline-block;
+            align-self: flex-start;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: var(--dark);
+        }
+
+        .rent-card .step-badge { background-color: var(--success); }
+        .return-card .step-badge { background-color: var(--primary); }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+            color: #111827;
+        }
+
+        .step-desc {
+            font-size: 15px;
+            color: #4b5563;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .step-desc strong {
+            color: #000;
+            background: #fef08a;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        .step-img-box img {
+            width: 100%;
+            height: auto;
+            max-height: 280px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #f3f4f6;
+        }
+
+        .highlight-text {
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: white;
+        }
+        .bg-rent { background-color: var(--success); }
+        .bg-return { background-color: var(--primary); }
+
+        .rules-box {
+            background-color: #fff1f2;
+            border: 2px solid #fecdd3;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .rules-title {
+            font-weight: 800;
+            color: var(--danger);
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rules-box ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 15px;
+            color: #374151;
+        }
+
+        .rules-box li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 2px solid #e5e7eb;
+            font-size: 14px;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>💻 2학년 노트북 대여창구 사용법</h1>
+        <p>화면 안내에 따라 천천히 터치해 주세요!</p>
+    </div>
+
+    <h2>시작하기</h2>
+    <div class="step-card">
+        <div class="step-info">
+            <span class="step-badge">START</span>
+            <div class="step-title">대여 또는 반납 버튼 누르기</div>
+            <p class="step-desc">키오스크 첫 화면입니다.<br>노트북을 빌릴 때는 왼쪽의 <strong class="highlight-text bg-rent">노트북 대여</strong> 버튼을, 다 쓰고 가져왔을 때는 오른쪽의 <strong class="highlight-text bg-return">노트북 반납</strong> 버튼을 터치해 주세요.</p>
+        </div>
+        <div class="step-img-box">
+            <img src="./step1.png.PNG" alt="시작 화면">
+        </div>
+    </div>
+
+
+    <h2 class="section-title-rent">🟢 노트북 대여 순서</h2>
+    
+    <div class="step-card rent-card">
+        <div class="step-info">
+            <span class="step-badge">대여 01</span>
+            <div class="step-title">자신의 학급(반) 선택</div>
+            <p class="step-desc">2학년 <strong>1반부터 12반</strong> 단추 중 본인이 속한 반을 정확하게 누르고 다음으로 넘어갑니다.</p>
+        </div>
+        <div class="step-img-box">
+            <img src="./step2.png.PNG" alt="대여 반 선택">
+        </div>
+    </div>
+
+    <div class="step-card rent-card">
+        <div class="step-info">
+            <span class="step-badge">대여 02</span>
+            <div class="step-title">자신의 출석 번호 선택</div>
+            <p class="step-desc"><strong>1번부터 31번</strong> 중 본인의 번호를 터치합니다.<br>⚠️ 다른 친구의 번호로 빌리면 대여 현황이 꼬이므로 주의해 주세요!</p>
+        </div>
+        <div class="step-img-box">
+            <img src="./step3.png.PNG" alt="대여 번호 선택">
+        </div>
+    </div>
+
+    <div class="step-card rent-card">
+        <div class="step-info">
+            <span class="step-badge">대여 03</span>
+            <div class="step-title">보관함 및 기기 선택</div>
+            <p class="step-desc">1. 먼저 상단의 <strong>보관함 탭(1호/4호/5호)</strong>을 눌러 이동합니다.<br>2. 배치도에서 원하는 자리에 있는 <strong class="highlight-text bg-rent">초록색 숫자</strong> 버튼을 누르면 대여가 진행됩니다.</p>
+        </div>
+        <div class="step-img-box">
+            <img src="./step4.png.PNG" alt="보관함 및 기기 선택">
+        </div>
+    </div>
+
+    <div class="step-card rent-card">
+        <div class="step-info">
+            <span class="step-badge">대여 04</span>
+            <div class="step-title">대여 완료 확인 후 수령</div>
+            <p class="step-desc">화면에 "대여가 완료되었습니다" 창이 나타나면 본인의 반/번호와 기기 위치를 마지막으로 확인하고 <strong>[확인]</strong>을 누릅니다. 그 후 보관함에서 노트북을 꺼내갑니다.</p>
+        </div>
+        <div class="step-img-box">
+            <img src="./step5.png.PNG" alt="대여 완료 알림">
+        </div>
+    </div>
+
+
+    <h2 class="section-title-return">🔵 노트북 반납 순서</h2>
+
+    <div class="step-card return-card">
+        <div class="step-info">
+            <span class="step-badge">반납 01</span>
+            <div class="step-title">자신의 학급(반) 선택</div>
+            <p class="step-desc">대여할 때와 똑같이 화면에 나오는 반 리스트 중에서 본인의 <strong>학급 반</strong>을 누릅니다.</p>
+        </div>
+        <div class="step-img-box">
+            <img src="./step6.png.PNG" alt="반납 반 선택">
+        </div>
+    </div>
+
+    <div class="step-card return-card">
+        <div class="step-info">
+            <span class="step-badge">반납 02</span>
+            <div class="step-title">자신의 출석 번호 선택</div>
+            <p class="step-desc">본인의 <strong>출석 번호</strong>를 터치하면, 현재 학생이 대여 중인 정보와 보관함 정보가 화면에 자동 조회됩니다.</p>
+        </div>
+        <div class="step-img-box">
+            <img src="./step7.png.PNG" alt="반납 번호 선택">
+        </div>
+    </div>
+
+    <div class="step-card return-card">
+        <div class="step-info">
+            <span class="step-badge">반납 03</span>
+            <div class="step-title">기기 위치 확인 및 반납 터치</div>
+            <p class="step-desc">조회된 본인의 노트북 정보가 빨간색 칸으로 나타납니다. 확인 후 하단의 커다란 <strong class="highlight-text bg-return">🔄 반납하기</strong> 버튼을 누릅니다.</p>
+        </div>
+        <div class="step-img-box">
+            <img src="./step8.png.PNG" alt="반납 승인 버튼 클릭">
+        </div>
+    </div>
+
+    <div class="step-card return-card">
+        <div class="step-info">
+            <span class="step-badge">반납 04</span>
+            <div class="step-title">반납 처리 완료 및 거치</div>
+            <p class="step-desc">완료 안내창이 뜨면 <strong>[확인]</strong>을 누르고, 가져온 노트북을 지정된 보관함 자리에 넣은 후 ⚡<strong>충전선 케이블을 끝까지 꼭 꽂아주세요!</strong></p>
+        </div>
+        <div class="step-img-box">
+            <img src="./step9.png.PNG" alt="반납 완료 확인">
+        </div>
+    </div>
+
+
+    <div class="rules-box">
+        <div class="rules-title">🚨 노트북 이용 시 꼭 지켜야 할 약속</div>
+        <ul>
+            <li><strong>1인 1대 대여 원칙:</strong> 한 사람이 여러 대를 중복해서 빌릴 수 없도록 시스템이 제한하고 있습니다.</li>
+            <li><strong>본인 번호 정확히 입력:</strong> 타인의 명의나 엉뚱한 번호를 선택하여 대여/반납 처리를 하면 다른 친구가 이용하지 못하므로 반드시 확인하세요.</li>
+            <li><strong>다음 사람을 위한 충전선 연결:</strong> 반납 완료 후 충전 케이블을 반드시 정방향으로 꽂아야 다음 교시에 쓰는 친구들이 방전 없이 정상적으로 수업에 참여할 수 있습니다.</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        © 2026 2학년 노트북 대여 시스템 학생 가이드 가이드라인
+    </div>
+</div>
+
+</body>
+</html>
